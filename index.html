@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f2df" />
+  <title>A Little Garden of Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="page-shell">
+    <header class="topline">
+      <span class="eyebrow">A LITTLE SOMETHING FOR YOU</span>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle ambient sound">♫ <span>Sound off</span></button>
+    </header>
+
+    <section class="intro" id="intro">
+      <p class="eyebrow">A garden made of a thousand little feelings</p>
+      <h1>Every language has a way<br>of saying <em>I love you.</em></h1>
+      <p class="intro-copy">Touch the flower. Feel the breeze. Find the words hidden in its petals.</p>
+    </section>
+
+    <section class="garden-stage" aria-label="Interactive sunflower garden">
+      <div class="sunlight"></div>
+      <div class="wind-line wind-line-one"></div>
+      <div class="wind-line wind-line-two"></div>
+      <div class="flower-wrap" id="flowerWrap">
+        <svg id="mainFlower" viewBox="0 0 600 650" role="img" aria-label="A touch-sensitive sunflower made of I love you in many languages">
+          <defs>
+            <radialGradient id="centerGrad">
+              <stop offset="0" stop-color="#6b351c"/>
+              <stop offset=".62" stop-color="#392015"/>
+              <stop offset="1" stop-color="#21150f"/>
+            </radialGradient>
+            <linearGradient id="petalGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe98a"/>
+              <stop offset=".48" stop-color="#f8c843"/>
+              <stop offset="1" stop-color="#df941f"/>
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8eaa62"/>
+              <stop offset="1" stop-color="#365b39"/>
+            </linearGradient>
+            <clipPath id="centerClip"><circle cx="300" cy="255" r="91"/></clipPath>
+          </defs>
+          <!-- Stem and leaves -->
+          <path class="stem" d="M300 330 C300 430 304 500 300 625" fill="none" stroke="#527747" stroke-width="17" stroke-linecap="round"/>
+          <path class="leaf leaf-left" d="M300 465 C220 390 145 414 153 463 C174 521 251 508 300 465Z" fill="url(#leafGrad)" stroke="#42643d" stroke-width="3"/>
+          <path class="leaf-vein" d="M292 463 Q222 454 164 451" fill="none" stroke="#c0cf8d" stroke-width="3" opacity=".65"/>
+          <path class="leaf leaf-right" d="M302 535 C378 461 456 476 447 524 C428 579 354 574 302 535Z" fill="url(#leafGrad)" stroke="#42643d" stroke-width="3"/>
+          <path class="leaf-vein" d="M311 536 Q382 520 435 510" fill="none" stroke="#c0cf8d" stroke-width="3" opacity=".65"/>
+          <g id="petals"></g>
+          <circle cx="300" cy="255" r="96" fill="#2a1a12" opacity=".25"/>
+          <circle cx="300" cy="255" r="91" fill="url(#centerGrad)" stroke="#a86a2a" stroke-width="4"/>
+          <g id="centerSeeds" clip-path="url(#centerClip)"></g>
+          <circle cx="300" cy="255" r="91" fill="none" stroke="#e8b65b" stroke-width="2" opacity=".45"/>
+          <g id="centerWords"></g>
+        </svg>
+        <div class="touch-hint" id="touchHint">Gently touch a petal</div>
+      </div>
+      <div class="garden-caption">
+        <span class="tiny-dot"></span>
+        <span id="gardenStatus">The flower is swaying in the breeze</span>
+        <span class="tiny-dot"></span>
+      </div>
+    </section>
+
+    <section class="quiz-card" id="quizCard">
+      <div class="quiz-top">
+        <span class="eyebrow" id="questionCount">A LITTLE LOVE QUIZ · 01 / 05</span>
+        <span class="progress-label" id="progressLabel">0 of 5 flowers found</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="question-kicker">A question hidden in the petals</p>
+      <h2 id="question">How do you say “I love you” in Gujarati?</h2>
+      <div class="answers" id="answers"></div>
+      <p class="feedback" id="feedback" aria-live="polite">Choose the words you think are right.</p>
+    </section>
+
+    <section class="collection" id="collection">
+      <p class="eyebrow">YOUR LITTLE GARDEN</p>
+      <div class="collection-flowers" id="collectionFlowers">
+        <span class="flower-slot">✿</span><span class="flower-slot">✿</span><span class="flower-slot">✿</span><span class="flower-slot">✿</span><span class="flower-slot">✿</span>
+      </div>
+      <p id="collectionCaption">Five little flowers are waiting to bloom.</p>
+    </section>
+
+    <section class="ending hidden" id="ending">
+      <div class="ending-bouquet" aria-hidden="true">🌻 🌹 🪷 🌷 🌸</div>
+      <p class="eyebrow">YOU FOUND THEM ALL</p>
+      <h2>Five flowers.<br><em>One feeling.</em></h2>
+      <p>There are so many ways to say it, in so many languages. But no words, in any language, could ever quite explain how much I love you.</p>
+      <div class="signature">Always, with love ♡</div>
+      <button class="restart-button" id="restartButton">Grow the garden again</button>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
